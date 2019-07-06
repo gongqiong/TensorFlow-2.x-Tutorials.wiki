@@ -1,7 +1,8 @@
 # Overview
 [CS20si](https://web.stanford.edu/class/cs20si/index.html)是Stanford大学介绍Tensorflow的一门课程。
-* Lecture 1
+* [Lecture 1](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si/_edit#lecture-1)
 
+# Lecture 1
 ### 什么是TensorFlow?
 
 * 使用数据流和图来做数值计算的开源软件，用于机器智能
@@ -11,4 +12,9 @@
 谷歌开源的Tensorflow可用于工业界与学术界，解决了深度学习框架在工业界和学术界割裂的问题。
 
 ### 为什么使用Tensorflow？
-* Flexibility + Scalability
+* Flexibility + Scalability 
+
+    For a framework to be useful in production, it needs to be efficient, scalable, and maintainable. For research, the framework needs to have flexible operations that can be combined in novel ways. Alternative frameworks are either flexible enough for research but less scalable, such as Chainer and PyTorch, or scalable but less flexible, such as Caffe and MXNet. TensorFlow is both flexible and scalable, allowing users to streamline from research into production.
+
+    对于工业界， 深度学习框架需要高效， 可扩展以及可持续。对于学术界，则需要灵活性， 可以构建不同类型的网络。 Chainer and PyTorch具有灵活性但欠缺可扩展性。Caffe and MXNet则欠缺灵活性。
+
