@@ -1,6 +1,6 @@
 # Overview
 [CS20si](https://web.stanford.edu/class/cs20si/index.html)是Stanford大学介绍Tensorflow的一门课程。
-* [Lecture 1](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si/_edit#lecture-1)
+* [Lecture 1](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#lecture-1)
   * [Graphs and Sessions](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si/_edit#graphs-and-sessions)
 
 
