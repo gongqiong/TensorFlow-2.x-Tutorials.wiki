@@ -4,6 +4,7 @@
   * [Tensor](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#tensor)
   * [Graphs and Sessions](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#graphs-and-sessions)
 * [Lecture 2](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#lecture-2)
+  * [Visualize it with TensorBoard](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#visualize-it-with-tensorboard)
 
 # Lecture 1
 ### 什么是TensorFlow?
@@ -81,3 +82,44 @@ with tf.Session() as session:
 * 很多机器学习算法都能够被可视化为图的结构
 
 # Lecture 2
+### no more warning
+```python
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL']='2'
+```
+## Visualize it with TensorBoard
+```python
+import tensorflow as tf
+a = tf.constant(2)
+b = tf.constant(3)
+x = tf.add(a, b)
+with tf.Session() as sess:
+    writer = tf.summary.FileWriter('./graphs', sess.graph)
+    print(sess.run(x))
+writer.close()
+```
+run in terminal
+```
+$ python3 [yourprogram].py
+$ tensorboard --logdir="./graphs" --port 6006
+```
+Then open your browser and go to: `http://localhost:6006/`
+
+## Constants 常数
+```python
+tf.constant(
+    value,
+    dtype=None,
+    shape=None,
+    name='Const',
+    verify_shape=False
+)
+```
+特殊值常量
+```python
+tf.zeros(shape, dtype=tf.float32, name=None)
+tf.zeros_like(input_tensor, dtype=None, name=None, optimize=True)
+tf.ones(shape, dtype=tf.float32, name=None)
+tf.ones_like(input_tensor, dtype=None, name=None, optimize=True)
+tf.fill(dims, value, name=None)
+```
