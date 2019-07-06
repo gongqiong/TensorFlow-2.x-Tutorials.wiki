@@ -1,8 +1,9 @@
 # Overview
 [CS20si](https://web.stanford.edu/class/cs20si/index.html)是Stanford大学介绍Tensorflow的一门课程。
 * [Lecture 1](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#lecture-1)
+  * [Tensor](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#tensor)
   * [Graphs and Sessions](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#graphs-and-sessions)
-
+* [Lecture 2](https://github.com/gongqiong/TensorFlow-2.x-Tutorials/wiki/CS20si#lecture-2)
 
 # Lecture 1
 ### 什么是TensorFlow?
@@ -27,10 +28,19 @@
 * 庞大的社区
 * 大量优秀的项目正在使用TensorFlow
 
+## Tensor
+An n-dimensional array
+0-d tensor: scalar (number) 
+1-d tensor: vector
+2-d tensor: matrix
+and so on 
+
 ## Graphs and Sessions
 Data Flow Graphs 数据流图
 
 ![data flow graph](https://github.com/machinelearningmindset/TensorFlow-Course/blob/master/_img/mainpage/basics.gif)
+* Nodes: operators, variables, and constants
+* Edges: tensors
 
 TensorFlow separates definition of computations from their execution
 ```python
@@ -40,3 +50,34 @@ print(a)
 >> Tensor("Add: 0", shape=(), dtype=int32)
 ```
 不能直接读取a的计算结果
+* Phase 1: assemble a graph
+* Phase 2: use a session to execute operations in the graph.
+```python
+import tensorflow as tf
+a = tf.add(3, 5)
+sess = tf.Session()
+print(sess.run(a))
+>> 8
+sess.close()
+```
+More efficient way
+```python
+import tensorflow as tf
+a = tf.add(3, 5)
+with tf.Session() as session:
+  print(sess.run(a))
+>> 8
+```
+`tf.Session()`: 
+* A Session object encapsulates the environment in which Operation objects are executed, and Tensor objects are evaluated.
+* Session will also allocate memory to store the current values of variables.
+
+在调用`sess.run`的时候可使用[]来得到多个结果： `a,b=sess.run([a,b])`
+
+### Subgraph
+* 节约计算资源，每次运算仅仅只需运行与结果有关的子图
+* 可以将图分成小块进行自动微分
+* 方便部署在多个设备上，分布式计算
+* 很多机器学习算法都能够被可视化为图的结构
+
+# Lecture 2
